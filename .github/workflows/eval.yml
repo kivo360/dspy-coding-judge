@@ -1,0 +1,18 @@
+name: eval
+# Block any change that regresses the judge. Cached mode needs no install and no key —
+# it replays the committed real verdicts, so the gate is deterministic on every PR.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  judge-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the judge benchmark (cached, key-free)
+        run: python bench/run.py --mode cached --ci

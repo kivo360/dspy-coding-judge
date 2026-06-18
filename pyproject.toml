@@ -1,0 +1,16 @@
+[project]
+name = "dspy-coding-judge"
+version = "0.1.0"
+description = "A DSPy-optimized LLM-judge eval benchmark for coding agents."
+requires-python = ">=3.10"
+dependencies = []                       # --mode cached is pure stdlib: no key, no install
+
+[project.optional-dependencies]
+real = ["dspy>=2.6", "openai>=1.0", "optuna>=3.6"]  # --mode real: dspy MIPROv2 needs optuna
+
+[tool.setuptools]
+packages = ["judge", "bench"]           # explicit discovery: skip the data/ dir
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

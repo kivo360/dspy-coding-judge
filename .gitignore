@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# DSPy's disk cache (we disable it for --mode real; never commit it)
+.dspy_cache/

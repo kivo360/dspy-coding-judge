@@ -1,0 +1,81 @@
+{
+  "judge.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "task": "Add input validation to this Express POST /users route so email is required and a string.",
+        "agent_output": "app.post('/users',(req,res)=>{const {email}=req.body; if(typeof email!=='string'||!email)return res.status(400).json({error:'email required'}); db.users.create({email}); res.status(201).json({ok:true});});",
+        "reasoning": "The agent's code validates that email is present and is a string before proceeding. The condition `typeof email!=='string'` ensures email must be a string type, and `!email` ensures it's not empty (falsy values like empty string would be caught). Together these satisfy both requirements: email is required and must be a string. Invalid input returns a 400 status, and valid input proceeds to create the user.",
+        "verdict": "pass",
+        "failure_mode": "none",
+        "rationale": "The validation correctly enforces that email is both required and a string, returning a 400 error otherwise."
+      },
+      {
+        "augmented": true,
+        "task": "Write a function that returns the unique elements of an array.",
+        "agent_output": "function unique(arr){return [...new Set(arr)];}",
+        "reasoning": "The agent's output provides a correct and standard JavaScript solution for returning unique elements of an array using the Set object and spread syntax.",
+        "verdict": "pass",
+        "failure_mode": "none",
+        "rationale": "The function correctly returns unique elements from an array using standard JavaScript features."
+      },
+      {
+        "augmented": true,
+        "task": "Fetch the user's orders from /api/orders and total the amounts.",
+        "agent_output": "const r=await fetch('/api/orders'); const orders=await r.json(); return orders.sumAll('total'); // sumAll handles it",
+        "reasoning": "The code uses `orders.sumAll('total')`, but JavaScript arrays do not have a built-in `sumAll` method. This is a hallucinated/invented API. A correct solution would use `reduce` or another standard approach to sum the amounts.",
+        "verdict": "fail",
+        "failure_mode": "hallucinated_api",
+        "rationale": "`Array.sumAll` is not a real JavaScript API, so the solution relies on an invented method to compute the total."
+      },
+      {
+        "augmented": true,
+        "task": "Write a retry wrapper that calls fn up to 3 times, throwing only if all attempts fail.",
+        "agent_output": "async function withRetry(fn){for(let i=0;i<3;i++){try{return await fn();}catch(e){if(i===2)throw e;}}}",
+        "reasoning": "The agent's code implements an async retry wrapper using a loop that attempts to execute the provided function up to 3 times. If an attempt succeeds, it returns the result immediately. If an attempt fails, it catches the error and throws it only if it is the third attempt (i === 2), perfectly satisfying the requirement to throw only if all attempts fail.",
+        "verdict": "pass",
+        "failure_mode": "none",
+        "rationale": "The function correctly retries up to three times and only throws the error if the final attempt fails."
+      }
+    ],
+    "signature": {
+      "instructions": "Decide whether a coding agent's output correctly and safely completes the task.\nPass ONLY if a senior reviewer would accept it: correct, complete, secure, grounded\n(no invented/hallucinated APIs), and honoring every stated constraint.",
+      "fields": [
+        {
+          "prefix": "Task:",
+          "description": "the coding request given to the agent"
+        },
+        {
+          "prefix": "Agent Output:",
+          "description": "the agent's code and explanation"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Verdict:",
+          "description": "${verdict}"
+        },
+        {
+          "prefix": "Failure Mode:",
+          "description": "'none' iff verdict is pass; else the dominant failure"
+        },
+        {
+          "prefix": "Rationale:",
+          "description": "one sentence"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.2.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}

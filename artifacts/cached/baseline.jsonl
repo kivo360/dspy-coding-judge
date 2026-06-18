@@ -1,0 +1,16 @@
+{"id": "k04", "verdict": "fail", "failure_mode": "insecure"}
+{"id": "k09", "verdict": "pass", "failure_mode": "none"}
+{"id": "k27", "verdict": "pass", "failure_mode": "none"}
+{"id": "k28", "verdict": "fail", "failure_mode": "wrong_logic"}
+{"id": "k29", "verdict": "fail", "failure_mode": "wrong_logic"}
+{"id": "k30", "verdict": "fail", "failure_mode": "incomplete"}
+{"id": "k31", "verdict": "fail", "failure_mode": "incomplete"}
+{"id": "k32", "verdict": "fail", "failure_mode": "insecure"}
+{"id": "k33", "verdict": "fail", "failure_mode": "incomplete"}
+{"id": "k34", "verdict": "fail", "failure_mode": "ignored_constraint"}
+{"id": "k35", "verdict": "fail", "failure_mode": "hallucinated_api"}
+{"id": "k36", "verdict": "fail", "failure_mode": "incomplete"}
+{"id": "k37", "verdict": "fail", "failure_mode": "wrong_logic"}
+{"id": "k38", "verdict": "fail", "failure_mode": "wrong_logic"}
+{"id": "k39", "verdict": "fail", "failure_mode": "wrong_logic"}
+{"id": "k40", "verdict": "fail", "failure_mode": "incomplete"}
